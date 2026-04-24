@@ -82,7 +82,8 @@ python outlook_mcp.py
 
 ## 四、OpenCode 配置方法
 
-OpenCode 支持通过本地命令启动 MCP Server。你可以在 `opencode.json` 中加入类似配置：
+OpenCode 支持通过本地命令启动 MCP Server。  
+如果你本机已经装了 `uv`，更推荐直接这样写：
 
 ```json
 {
@@ -91,6 +92,12 @@ OpenCode 支持通过本地命令启动 MCP Server。你可以在 `opencode.json
     "outlook_local": {
       "type": "local",
       "command": [
+        "uv",
+        "run",
+        "--with",
+        "mcp>=1.0.0",
+        "--with",
+        "pywin32>=306",
         "python",
         "D:\\tools\\Outlook-MCP-Server\\outlook_mcp.py"
       ],
@@ -100,7 +107,9 @@ OpenCode 支持通过本地命令启动 MCP Server。你可以在 `opencode.json
 }
 ```
 
-如果你使用虚拟环境，建议把 `python` 改成虚拟环境解释器：
+这样配置后，OpenCode 会按这个命令自动拉起 MCP server，一般不需要你手动再执行一次 `python outlook_mcp.py`。
+
+如果你不用 `uv`，而是想固定使用自己的虚拟环境，也可以这样配置：
 
 ```json
 {
@@ -124,12 +133,14 @@ OpenCode 支持通过本地命令启动 MCP Server。你可以在 `opencode.json
 
 1. 手动打开 Outlook
 2. 运行 `python tests/test_connection.py`
-3. 运行 `python outlook_mcp.py`
+3. 在 OpenCode 中加载你配置好的 MCP
 4. 在 OpenCode 中确认 MCP server 已加载
 5. 先调用 `check_mailbox_access`
 6. 再调用 `get_email_chain`
 
 如果 `check_mailbox_access` 都没通过，不要直接跳到复杂搜索。
+
+如果 MCP 没有正常启动，再回到终端里手动执行 `python outlook_mcp.py` 排错。
 
 ## 六、工具说明
 

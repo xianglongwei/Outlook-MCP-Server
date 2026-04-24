@@ -81,7 +81,7 @@ Parameters:
 
 ## OpenCode Setup
 
-Example `opencode.json` MCP entry:
+Example `opencode.json` MCP entry using `uv`:
 
 ```json
 {
@@ -90,6 +90,12 @@ Example `opencode.json` MCP entry:
     "outlook_local": {
       "type": "local",
       "command": [
+        "uv",
+        "run",
+        "--with",
+        "mcp>=1.0.0",
+        "--with",
+        "pywin32>=306",
         "python",
         "D:\\tools\\Outlook-MCP-Server\\outlook_mcp.py"
       ],
@@ -99,7 +105,25 @@ Example `opencode.json` MCP entry:
 }
 ```
 
-If you use a virtual environment, point `command` to that Python executable instead.
+This is usually the simplest option on Windows if you already use `uv`, because OpenCode can start the MCP server directly without you manually creating a virtual environment first.
+
+If you prefer a traditional Python environment, point `command` to that Python executable instead:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "outlook_local": {
+      "type": "local",
+      "command": [
+        "D:\\tools\\Outlook-MCP-Server\\.venv\\Scripts\\python.exe",
+        "D:\\tools\\Outlook-MCP-Server\\outlook_mcp.py"
+      ],
+      "enabled": true
+    }
+  }
+}
+```
 
 ## Configuration Notes
 
@@ -118,7 +142,7 @@ Important keys:
 
 1. Open Outlook Desktop manually first.
 2. Confirm the mailbox is synchronized.
-3. Start `python outlook_mcp.py`.
+3. Let OpenCode start the server from your MCP config.
 4. In OpenCode, list MCP servers and verify the server is online.
 5. Run `check_mailbox_access` before your first real search.
 

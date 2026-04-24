@@ -4,6 +4,12 @@
     "outlook_local": {
       "type": "local",
       "command": [
+        "uv",
+        "run",
+        "--with",
+        "mcp>=1.0.0",
+        "--with",
+        "pywin32>=306",
         "python",
         "D:\\tools\\Outlook-MCP-Server\\outlook_mcp.py"
       ],
