@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "outlook_local": {
+      "type": "local",
+      "command": [
+        "python",
+        "D:\\tools\\Outlook-MCP-Server\\outlook_mcp.py"
+      ],
+      "enabled": true
+    }
+  }
+}
